@@ -296,15 +296,13 @@ app.use((err, req, res, next) => {
     res.status(statusCode).render('error', { err });
 });
 
-// Local development server
-if (process.env.NODE_ENV !== 'production') {
-    app.listen(3000, () => {
-        console.log('Serving on port 3000');
-    });
-}
 
-// Export Express app for Vercel
-module.exports = app;
+const port = process.env.PORT || 3000;
+
+app.listen(port, () => {
+    console.log(`Serving on port ${port}`);
+});
+
 
 
 
