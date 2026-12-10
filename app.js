@@ -195,13 +195,13 @@ const app = express();
 app.set('trust proxy', 1);
 
 // Connect to MongoDB Atlas
-mongoose.connect(DB_URL)
-    .then(() => {
-        console.log('Database connected successfully');
-    })
-    .catch(err => {
-        console.error('MongoDB connection error:', err);
-    });
+// mongoose.connect(DB_URL)
+//     .then(() => {
+//         console.log('Database connected successfully');
+//     })
+//     .catch(err => {
+//         console.error('MongoDB connection error:', err);
+//     });
 
 // EJS configuration
 app.engine('ejs', ejsMate);
@@ -304,11 +304,32 @@ app.use((err, req, res, next) => {
 });
 
 
+// const port = process.env.PORT || 3000;
+
+// app.listen(port, () => {
+//     console.log(`Serving on port ${port}`);
+// });
+
+
+
 const port = process.env.PORT || 3000;
 
-app.listen(port, () => {
-    console.log(`Serving on port ${port}`);
-});
+async function startServer() {
+    try {
+        await mongoose.connect(DB_URL);
+
+        console.log('Database connected successfully');
+
+        app.listen(port, () => {
+            console.log(`Serving on port ${port}`);
+        });
+    } catch (err) {
+        console.error('Application startup failed:', err);
+        process.exit(1);
+    }
+}
+
+startServer();
 
 
 
